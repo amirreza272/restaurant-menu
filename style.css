@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+:root {
+    --bb-black: #070707;
+    --bb-darkgrey: #121212;
+    --bb-grey: #1e1e1e;
+    --bb-yellow: #f4c430;
+    --bb-lightyellow: #ffe066;
+    --text-white: #ffffff;
+    --text-muted: #a0a0a0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+    background-color: var(--bb-black);
+    color: var(--text-white);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* ظرف اصلی منو */
+.menu-container {
+    width: 100%;
+    background-color: var(--bb-darkgrey);
+    border: 3px solid var(--bb-yellow);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 0 30px rgba(244, 196, 48, 0.15);
+}
+
+/* ساختار شبکه‌ای دسکتاپ (مناسب برای رزولوشن 1920) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* ۳ ستون هم‌اندازه در کامپیوتر */
+    gap: 25px;
+}
+
+.menu-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-title {
+    background-color: var(--bb-yellow);
+    color: var(--bb-black);
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 6px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.menu-list {
+    list-style: none;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--bb-grey);
+}
+
+.item-name-desc {
+    flex-grow: 1;
+    padding-left: 15px;
+}
+
+.item-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-white);
+}
+
+.item-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+.item-price {
+    color: var(--bb-yellow);
+    font-weight: 700;
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+/* استایل اختصاصی بخش سوخاری کیلویی */
+.weight-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    text-align: center;
+    font-weight: 700;
+    color: var(--bb-yellow);
+    border-bottom: 2px solid var(--bb-yellow);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.weight-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    text-align: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--bb-grey);
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.weight-item .item-title {
+    text-align: right;
+}
+
+.weight-price {
+    color: var(--bb-lightyellow);
+    font-weight: 700;
+}
+
+.footer-note {
+    grid-column: span 3; /* کشیده شدن در کل پهنای دسکتاپ */
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px dashed var(--bb-yellow);
+    color: var(--bb-yellow);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* 📱 بهینه‌سازی خودکار برای سایز موبایل */
+@media (max-width: 1024px) {
+    .menu-container {
+        max-width: 500px;
+        padding: 15px;
+    }
+    .menu-grid {
+        grid-template-columns: 1fr; /* تبدیل به تک ستون در موبایل */
+        gap: 15px;
+    }
+    .footer-note {
+        grid-column: span 1;
+        font-size: 0.95rem;
+    }
+    .section-title {
+        font-size: 1.15rem;
+    }
+}
